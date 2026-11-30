@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="studentaid-style" content="notebook">
+<title>שלד סיכום – קטלוג רכיבים</title>
+<!-- render_pdf.py adds <base> pointing at templates/summary/, so these relative paths work from anywhere -->
+<link rel="stylesheet" href="../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/math.css">
+<link rel="stylesheet" href="summary.css">
+<script src="../shared/katex/katex.min.js"></script>
+<script src="../shared/katex/auto-render.min.js"></script>
+<script src="../shared/math.js"></script>
+<script src="watercolor.js"></script>
+<!-- course + lecture in the footer of every page -->
+<style>@page { @bottom-right { content: "שם הקורס · הרצאה N"; } }</style>
+</head>
+<body>
+<!--
+  COMPONENT CATALOG. Copy the parts you need into a new summary file.
+  Every component below is the real markup the summary skill should use.
+-->
+
+<div class="doc-meta"><span>שם הקורס · הרצאה N</span><span>DD.MM.YYYY</span></div>
+<div class="doc-title"><h1>נושא ההרצאה</h1></div>
+
+<!-- 1. Section header -->
+<h2 class="sec">כותרת סעיף</h2>
+
+<!-- 2. Sub-header (often a question, good for revision) -->
+<h3 class="sub">מה זה זמן מחצית חיים?</h3>
+
+<!-- 3. Numbered terms: bold term, English in .en, then the definition (for a few core definitions; prose carries the rest) -->
+<ol class="terms">
+  <li><b>פרמקוקינטיקה</b> <span class="en">(Pharmacokinetics)</span>: מה הגוף עושה לתרופה – ספיגה, פיזור, פירוק והפרשה.</li>
+  <li><b>זמן מחצית חיים</b> <span class="en">(t½)</span>: הזמן שבו ריכוז התרופה בפלזמה יורד בחצי.</li>
+</ol>
+
+<!-- 4. Figure floating beside text (RTL: sits on the left). data-fig = key in watercolor.js -->
+<figure class="fig side" data-slides="12,13">
+  <svg data-fig="pk" role="img" aria-label="עקומת ריכוז–זמן"></svg>
+  <figcaption>עקומת ריכוז–זמן</figcaption>
+</figure>
+
+<!-- 5. Plain paragraph and bullets -->
+<p>פסקת הסבר רגילה. מונחים באנגלית בתוך טקסט עברי עוטפים ב-<span class="en">span.en</span> כדי שהכיוון לא יישבר.</p>
+<ul class="pts">
+  <li>נקודה ראשונה</li>
+  <li>נקודה שנייה עם מספר: <span class="ltr">100 → 50 → 25</span></li>
+</ul>
+<ul class="pts plus"><li>יתרון</li></ul>
+<ul class="pts minus"><li>חיסרון</li></ul>
+<div class="clear"></div>
+
+<!-- 6. Formula: LaTeX, typeset by KaTeX (always LTR). Display \[ ... \] (add \tag{1} to number it); inline math in prose: \( ... \). Write < and > in math as \lt and \gt. -->
+<div class="formula">\[ t_{1/2} = \frac{0.693 \cdot V_d}{CL} \tag{1} \]</div>
+
+<!-- 7. Callouts. Tabs: חשוב לזכור / יופיע במבחן (only if explicitly said) / דוגמה. No meta-commentary inside. -->
+<div class="callout"><span class="tab">חשוב לזכור</span>
+  <p>שתיים עד ארבע נקודות למבחן, בניסוח קצר ושונה מהפסקה.</p>
+</div>
+<div class="callout exam"><span class="tab">יופיע במבחן</span>
+  <p>רק נקודה שנאמר במפורש שתופיע במבחן.</p>
+</div>
+<div class="callout example"><span class="tab">דוגמה</span>
+  <p>דוגמה מספרית או סיפור שממחישים את העיקרון.</p>
+</div>
+
+<!-- 8. Wide figure -->
+<figure class="fig wide" data-slides="none">
+  <svg data-fig="mitosis" role="img" aria-label="שלבי מיטוזה"></svg>
+  <figcaption>שלבי מיטוזה</figcaption>
+</figure>
+
+<!-- 9. Table -->
+<table class="nb">
+  <tr><th>מונח</th><th>הגדרה</th></tr>
+  <tr><td>שם גנרי</td><td>שם החומר הפעיל (<span class="en">Ibuprofen</span>)</td></tr>
+  <tr><td>שם מסחרי</td><td>שם המותג (<span class="en">Advil</span>)</td></tr>
+</table>
+
+<!-- 11. Two columns -->
+<div class="cols2">
+  <div><h3 class="sub">צד א</h3><p>תוכן קצר.</p></div>
+  <div><h3 class="sub">צד ב</h3><p>תוכן קצר.</p></div>
+</div>
+</body>
+</html>

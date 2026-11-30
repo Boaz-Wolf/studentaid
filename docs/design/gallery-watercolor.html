@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watercolor Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Hebrew:wght@300..700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #3b3768; --ink-soft: #6a678a; --paper: #fdfdfb; --grid: #e3e6ea; --hl: #c5e3a5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 16px 60px; background: #eceae4; color: var(--ink); font-family: 'Playpen Sans Hebrew', sans-serif; }
+  .page {
+    max-width: 1000px; margin: 0 auto; background-color: var(--paper);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 18px 18px; border-radius: 4px; padding: 26px 26px 34px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 6px 18px rgba(0,0,0,.06);
+  }
+  .title { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .title::before, .title::after { content: ""; height: 10px; background: var(--hl); border-radius: 5px; flex: 1; }
+  .title::before { flex: 0 0 26px; }
+  .title h1 { margin: 0; font-size: clamp(26px, 5vw, 38px); font-weight: 700; }
+  .lead { margin: 0 0 22px; font-size: 15px; color: var(--ink-soft); }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 26px 22px; }
+  figure { margin: 0; min-width: 0; text-align: center; }
+  figure.wide { grid-column: 1 / -1; }
+  svg { width: 100%; height: auto; display: block; overflow: visible; }
+  figcaption { display: inline-block; margin-top: 6px; padding: 1px 12px; background: var(--hl); border-radius: 5px; font-size: 14px; font-weight: 600; }
+  .wc-lbl { font-family: 'Playpen Sans Hebrew', sans-serif; font-size: 11px; fill: var(--ink); text-anchor: middle; }
+  .wc-lbl.en { font-size: 10px; direction: ltr; }
+  .wc-lbl.big { font-size: 13px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="title"><h1>איורים בצבעי מים</h1></div>
+  <p class="lead">כל תשעת האיורים בסגנון שנבחר. כל איור הוא נתונים בלבד (צורות וצבעים), והשכבות נוספות אוטומטית מ-<span dir="ltr">watercolor.js</span>.</p>
+  <div class="gallery" id="gallery"></div>
+</div>
+<script src="../../templates/summary/watercolor.js"></script>
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  const order = ["mitosis", "cell", "dna", "flask", "pills", "pk", "enzyme", "bacterium", "receptor"];
+  const gallery = document.getElementById("gallery");
+  for (const key of order) {
+    const fig = Watercolor.FIGS[key];
+    const f = document.createElement("figure");
+    if (fig.wide) f.className = "wide";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", fig.name);
+    f.appendChild(svg);
+    const cap = document.createElement("figcaption");
+    cap.textContent = fig.name;
+    f.appendChild(cap);
+    gallery.appendChild(f);
+    Watercolor.render(svg, fig);
+  }
+</script>
+</body>
+</html>

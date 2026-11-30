@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="__LANG__" dir="__DIR__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<!-- studentaid flashcards. The Studio fills the DATA placeholder (cards from the summary), the STYLE placeholder (the summary style's font faces and colours, templates/extras/style-<id>.css) and the MATH placeholder (KaTeX, only when the items contain LaTeX). -->
+<style>
+:root { --ink: #3b3768; --soft: #6a678a; --paper: #fdfdfb; --grid: #e9ecef; --hl: #c5e3a5; --pink: #f4b6c6;
+        --blue: #a8cdea; --lav: #cdbff0; --yellow: #f7e19b; --green: #4f7a3a; --red: #b23b4e; --card: #fff; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font: 17px/1.55 "Playpen Sans Hebrew", system-ui, sans-serif; min-height: 100vh;
+  background-color: var(--paper); background-size: 22px 22px;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); }
+main { max-width: 720px; margin: 0 auto; padding: 28px 16px 48px; }
+.meta { display: flex; justify-content: space-between; color: var(--soft); font-size: 14px; }
+h1 { display: flex; align-items: center; gap: 12px; margin: 6px 0 20px; font-size: 30px; }
+h1::after { content: ""; flex: 1; height: 10px; border-radius: 5px; background: var(--hl); }
+.bar { height: 8px; border-radius: 4px; background: var(--grid); overflow: hidden; margin-bottom: 18px; }
+.bar span { display: block; height: 100%; background: var(--green); transition: width .25s; }
+.scene { perspective: 1400px; }
+.card { position: relative; height: 330px; cursor: pointer; transform-style: preserve-3d; transition: transform .5s; }
+.card.flip { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; display: flex; flex-direction: column;
+  border: 2.5px solid var(--ink); border-radius: 18px; padding: 22px 26px; background: var(--card); box-shadow: 5px 6px 0 var(--lav); }
+.face.back { transform: rotateY(180deg); background: #fbfdf7; box-shadow: 5px 6px 0 var(--hl); }
+.tag { align-self: flex-start; font-size: 13px; padding: 2px 10px; border-radius: 999px; background: var(--yellow); }
+.face.back .tag { background: var(--hl); }
+/* .txt only centres its one child (.in): text and inline formulas must live inside one block, or each becomes its own flex item */
+.txt { flex: 1; display: flex; overflow: auto; min-height: 0; }
+.txt .in { margin: auto; max-width: 100%; text-align: center; unicode-bidi: plaintext; white-space: pre-line; overflow-wrap: anywhere; }
+.back .txt .in { text-align: start; }
+.front .txt { font-size: 25px; font-weight: 600; }
+.back .txt { font-size: 19px; }
+.txt .katex { white-space: normal; }                 /* a long inline formula wraps at its operators instead of running out of the card */
+.txt .katex-display { margin: 1.4mm 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; text-align: center; }
+.txt .katex-display > .katex { white-space: nowrap; }
+.hint { text-align: center; font-size: 13px; color: var(--soft); }
+.row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+button { font: inherit; font-size: 15px; color: var(--ink); background: var(--card); border: 2px solid var(--ink);
+  border-radius: 12px; padding: 7px 16px; cursor: pointer; }
+button:hover { background: #f4f2fc; }
+button.yes { background: var(--hl); } button.no { background: var(--pink); }
+button:disabled { opacity: .4; cursor: default; }
+.count { text-align: center; margin-top: 10px; color: var(--soft); font-size: 14px; }
+.done { text-align: center; border: 2.5px solid var(--ink); border-radius: 18px; padding: 30px; background: var(--card); }
+.done b { font-size: 34px; }
+[hidden] { display: none !important; }
+@media (max-width: 520px) { .card { height: 300px; } .front .txt { font-size: 21px; } .back .txt { font-size: 17px; } }
+</style>
+__STYLE__
+__MATH__
+</head>
+<body>
+<main>
+  <div class="meta"><span id="meta"></span><span id="pos"></span></div>
+  <h1 data-s="title"></h1>
+  <div class="bar"><span id="bar"></span></div>
+  <section id="play">
+    <div class="scene"><div class="card" id="card" tabindex="0" role="button">
+      <div class="face front"><span class="tag" id="tagF"></span><div class="txt"><div class="in" id="front"></div></div><div class="hint" data-s="hint"></div></div>
+      <div class="face back"><span class="tag" id="tagB"></span><div class="txt"><div class="in" id="back"></div></div></div>
+    </div></div>
+    <div class="row">
+      <button id="prev" type="button" data-s="prev"></button>
+      <button id="no" class="no" type="button" data-s="no"></button>
+      <button id="yes" class="yes" type="button" data-s="yes"></button>
+      <button id="next" type="button" data-s="next"></button>
+    </div>
+    <div class="row"><button id="shuffle" type="button" data-s="shuffle"></button></div>
+    <p class="count" id="count"></p>
+  </section>
+  <section id="end" class="done" hidden>
+    <p data-s="round"></p>
+    <b id="score"></b>
+    <div class="row">
+      <button id="again" class="no" type="button" data-s="again"></button>
+      <button id="restart" type="button" data-s="restart"></button>
+    </div>
+  </section>
+</main>
+<script>
+const DATA = __DATA__;
+const $ = id => document.getElementById(id);
+// A long formula gets its own centred line (display math) instead of being threaded through the sentence, and the blank
+// lines/spaces the model leaves around a display formula are dropped. Short inline symbols (\( Y_{X/S} \)) stay in the text.
+const tidy = t => String(t)
+  .replace(/\\\(([\s\S]*?)\\\)/g, (m, f) => f.trim().length > 24 ? "\\[" + f.trim() + "\\]" : m)
+  .replace(/\s*(\\\[[\s\S]*?\\\])\s*[.,;:]?\s*/g, "$1").trim();
+const typeset = el => window.StudentaidMath && StudentaidMath.typeset(el);   // LaTeX in the items (KaTeX, when embedded)
+const S = {
+  he: { title: "כרטיסיות", hint: "לחיצה או רווח להפוך", prev: "→ הקודם", next: "הבא ←", no: "עוד לא", yes: "ידעתי ✓",
+        shuffle: "ערבב", round: "סיימת סבב", again: "חזור על מה שלא ידעתי", restart: "כל הכרטיסיות מההתחלה",
+        flip: "הפוך כרטיס", count: (k, u) => `ידעתי ${k} · עוד לא ${u}`, of: (a, b) => `${a} מתוך ${b}` },
+  en: { title: "Flashcards", hint: "Click or press space to flip", prev: "← Previous", next: "Next →", no: "Not yet", yes: "Knew it ✓",
+        shuffle: "Shuffle", round: "Round complete", again: "Repeat the ones I missed", restart: "All cards from the start",
+        flip: "Flip card", count: (k, u) => `Knew ${k} · Not yet ${u}`, of: (a, b) => `${a} of ${b}` },
+}[DATA.lang === "en" ? "en" : "he"];
+const RTL = DATA.lang !== "en";
+document.querySelectorAll("[data-s]").forEach(e => (e.textContent = S[e.dataset.s]));
+$("card").setAttribute("aria-label", S.flip);
+$("meta").textContent = DATA.course + " · " + DATA.lecture;
+let deck = [], i = 0, known = new Set(), unknown = new Set();
+function start(cards) { deck = cards.slice(); i = 0; known.clear(); unknown.clear(); $("end").hidden = true; $("play").hidden = false; show(); }
+function show() {
+  const c = deck[i];
+  $("card").classList.remove("flip");
+  $("front").textContent = tidy(c.front); $("back").textContent = tidy(c.back);
+  $("tagF").textContent = $("tagB").textContent = c.topic || "";
+  $("tagF").hidden = $("tagB").hidden = !c.topic;
+  $("pos").textContent = (i + 1) + " / " + deck.length;
+  $("bar").style.width = ((known.size + unknown.size) / deck.length * 100) + "%";
+  $("count").textContent = S.count(known.size, unknown.size);
+  $("prev").disabled = i === 0;
+  typeset($("card"));
+}
+function go(d) { if (i + d < 0) return; if (i + d >= deck.length) return finish(); i += d; show(); }
+function mark(ok) { const c = deck[i]; (ok ? known : unknown).add(c); (ok ? unknown : known).delete(c); go(1); }
+function finish() {
+  $("play").hidden = true; $("end").hidden = false;
+  $("score").textContent = S.of(known.size, deck.length);
+  $("again").hidden = !unknown.size;
+}
+const flip = () => $("card").classList.toggle("flip");
+$("card").addEventListener("click", flip);
+$("prev").onclick = () => go(-1); $("next").onclick = () => go(1);
+$("yes").onclick = () => mark(true); $("no").onclick = () => mark(false);
+$("shuffle").onclick = () => start(deck.map(c => [Math.random(), c]).sort((a, b) => a[0] - b[0]).map(x => x[1]));
+$("again").onclick = () => start([...unknown]);
+$("restart").onclick = () => start(DATA.items);
+document.addEventListener("keydown", e => {
+  if ($("play").hidden) return;
+  if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); }
+  else if (e.key === "ArrowLeft") go(RTL ? 1 : -1);      // right-to-left: left is forward
+  else if (e.key === "ArrowRight") go(RTL ? -1 : 1);
+});
+start(DATA.items);
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Course material stays local (large files, lecturer's content)
+data/
+*.mp4
+*.mov
+*.m4a
+*.mp3
+*.wav
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+
+# Claude Code worktrees
+.claude/worktrees/

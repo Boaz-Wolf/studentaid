@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="studentaid-style" content="code">
+<title>שלד סיכום קידוד – קטלוג רכיבים</title>
+<!-- render_pdf.py reads the studentaid-style meta and adds <base> pointing at templates/summary-code/ -->
+<link rel="stylesheet" href="../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../shared/math.css">
+<link rel="stylesheet" href="summary.css">
+<script src="../shared/katex/katex.min.js"></script>
+<script src="../shared/katex/auto-render.min.js"></script>
+<script src="../shared/math.js"></script>
+<script src="../shared/linefig.js"></script>
+<!-- course + lecture in the footer of every page -->
+<style>@page { @bottom-right { content: "שם הקורס · הרצאה N"; } }</style>
+</head>
+<body>
+<!--
+  COMPONENT CATALOG of the code style (dark editor, monospace structure). Copy the parts you need into a new summary.
+  Headings get their "#" marks from the stylesheet: write only the heading text.
+  Math is LaTeX: inline \( ... \), display \[ ... \tag{n} \]. Write < and > inside math as \lt and \gt.
+-->
+
+<div class="doc-meta"><span>שם הקורס · הרצאה N</span><span>DD.MM.YYYY</span></div>
+<div class="doc-title"><h1>נושא ההרצאה</h1></div>
+
+<!-- 1. Section header (shown as "## …") -->
+<h2 class="sec">קינטיקת גדילה</h2>
+
+<!-- 2. Sub-header (shown as "### …") -->
+<h3 class="sub">מה קובע את קצב הגדילה?</h3>
+
+<!-- 3. Key–value block: constants, parameters, rules of thumb; one <div> per line, an optional # comment in <i> -->
+<div class="kv">
+  <div><span><b>Ks</b> = 0.2 g/L</span><i>ריכוז המצע שבו הקצב חצי מהמקסימום</i></div>
+  <div><span><b>μmax</b> = 0.8 1/h</span><i>הקצב בעודף מצע</i></div>
+</div>
+
+<!-- 4. Numbered definitions: the bold term is the "key"; English in .en; symbols as inline LaTeX -->
+<ol class="terms">
+  <li><b>קצב גדילה סגולי</b> <span class="en">(specific growth rate)</span> \( \mu \): קצב הגדילה ליחידת ביומסה.</li>
+  <li><b>קבוע רוויה</b> \( K_s \): ריכוז המצע שבו \( \mu = \mu_{max}/2 \).</li>
+</ol>
+
+<!-- 5. Figure beside text (RTL: on the left). Line drawing or a plot from data coordinates. -->
+<figure class="fig side" data-slides="12">
+  <svg data-fig="monod" role="img" aria-label="עקומת מונו"></svg>
+  <figcaption>מעל Ks הקצב כמעט לא תלוי במצע</figcaption>
+</figure>
+<script>Watercolor.FIGS.monod = { vb: "0 0 230 165", groups: [ { plot: {
+  box: [34, 20, 170, 110], x: [0, 10], y: [0, 1], xl: "S (g/L)", yl: "μ (1/h)", xticks: [0, 5, 10], yticks: [0, 0.5, 1], grid: true,
+  curves: [{ pts: [[0,0],[0.5,0.42],[1,0.62],[2,0.77],[3,0.83],[4,0.87],[6,0.91],[8,0.93],[10,0.94]], c: "blue" }],
+  hlines: [{ v: 1, s: "μmax" }], vlines: [{ v: 0.7, s: "Ks" }] } } ] };</script>
+
+<!-- 6. Paragraph with inline code-like keywords (<code>) and math; bullets -->
+<p>כשהמצע מוגבל, הקצב תלוי בריכוזו: ב-\( S \ll K_s \) התלות כמעט ליניארית, וב-\( S \gg K_s \) הקצב שואף ל-\( \mu_{max} \). שם של פרמטר או קיצור: <code>Ks</code>.</p>
+<ul class="pts">
+  <li>נקודה ראשונה</li>
+  <li>מספרים ויחידות: <span class="ltr">0.2 g/L → 0.8 h⁻¹</span></li>
+</ul>
+<ul class="pts plus"><li>יתרון</li></ul>
+<ul class="pts minus"><li>חיסרון</li></ul>
+<div class="clear"></div>
+
+<!-- 7. Formula (display LaTeX, numbered with \tag); optional .where line -->
+<div class="formula">\[ \mu = \frac{\mu_{max}\, S}{K_s + S} \tag{1} \]
+  <span class="where">S ריכוז המצע, Ks קבוע הרוויה</span></div>
+
+<!-- 8. Callouts (comment blocks). Tabs: חשוב לזכור / יופיע במבחן (only if explicitly said) / דוגמה -->
+<div class="callout"><span class="tab">חשוב לזכור</span>
+  <p>שתיים עד ארבע נקודות, קצר וחד.</p>
+</div>
+<div class="callout exam"><span class="tab">יופיע במבחן</span>
+  <p>רק נקודה שנאמר במפורש שתופיע במבחן.</p>
+</div>
+<div class="callout example"><span class="tab">דוגמה</span>
+  <p>דוגמה מספרית או מקרה שממחישים את העיקרון.</p>
+</div>
+
+<!-- 9. Wide figure -->
+<figure class="fig wide narrow" data-slides="none">
+  <svg data-fig="flow" role="img" aria-label="שלבי התהליך"></svg>
+  <figcaption>שלושה שלבים, בסדר שבו הם קורים</figcaption>
+</figure>
+<script>Watercolor.FIGS.flow = { vb: "0 0 260 70", groups: [ {
+  shapes: [{ d: "M10,20 h60 v30 h-60 Z", c: "blue" }, { d: "M100,20 h60 v30 h-60 Z", c: "blue" }, { d: "M190,20 h60 v30 h-60 Z", c: "green" }],
+  lines: [{ x1: 190, y1: 35, x2: 160, y2: 35, arrow: true }, { x1: 100, y1: 35, x2: 70, y2: 35, arrow: true }],
+  labels: [{ x: 220, y: 39, s: "1. ספיגה" }, { x: 130, y: 39, s: "2. פיזור" }, { x: 40, y: 39, s: "3. הפרשה" }] } ] };</script>
+
+<!-- 10. Table -->
+<table class="nb">
+  <tr><th>גודל</th><th>סימן</th><th>יחידות</th></tr>
+  <tr><td>קצב גדילה סגולי</td><td>\( \mu \)</td><td><span class="ltr">1/h</span></td></tr>
+  <tr><td>קבוע רוויה</td><td>\( K_s \)</td><td><span class="ltr">g/L</span></td></tr>
+</table>
+
+<!-- 11. Two columns -->
+<div class="cols2">
+  <div><h3 class="sub">צד א</h3><p>תוכן קצר.</p></div>
+  <div><h3 class="sub">צד ב</h3><p>תוכן קצר.</p></div>
+</div>
+</body>
+</html>

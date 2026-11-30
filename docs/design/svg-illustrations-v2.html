@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Illustration Styles</title>
+<link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Hebrew:wght@300..700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<style>
+  :root { --ink: #3b3768; --ink-soft: #6a678a; --paper: #fdfdfb; --grid: #e3e6ea; --hl: #c5e3a5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 16px 60px; background: #eceae4; color: var(--ink); font-family: 'Playpen Sans Hebrew', sans-serif; }
+  .page {
+    max-width: 1000px; margin: 0 auto; background-color: var(--paper);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 18px 18px; border-radius: 4px; padding: 26px 26px 34px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 6px 18px rgba(0,0,0,.06);
+  }
+  .title { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .title::before, .title::after { content: ""; height: 10px; background: var(--hl); border-radius: 5px; flex: 1; }
+  .title::before { flex: 0 0 26px; }
+  .title h1 { margin: 0; font-size: clamp(26px, 5vw, 38px); font-weight: 700; }
+  .lead { margin: 0 0 18px; font-size: 15px; color: var(--ink-soft); line-height: 1.7; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .head { text-align: center; font-weight: 700; font-size: 16px; padding: 2px 0 8px; }
+  .head small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-soft); }
+  .cell { min-width: 0; }
+  svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .rowlabel { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin: 14px 0 0; font-weight: 600; font-size: 17px; }
+  .rowlabel .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
+  .rowlabel::after { content: ""; flex: 1; height: 7px; background: var(--hl); border-radius: 4px; }
+  @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1200" height="800">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="pencil" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1200" height="800">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.35" result="a"/>
+      <feComposite in="SourceGraphic" in2="a" operator="in" result="g"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="2" result="w"/>
+      <feDisplacementMap in="g" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- watercolor wash: wobbly edge, soft blur, paper grain -->
+    <filter id="wash" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1200" height="800">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="11" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="0.6" result="b"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="3" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.15" result="a"/>
+      <feComposite in="b" in2="a" operator="in"/>
+    </filter>
+    <!-- pigment pooling at the edge -->
+    <filter id="bleed" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1200" height="800">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="0.9"/>
+    </filter>
+    <radialGradient id="shadeGrad" cx="0.28" cy="0.25" r="0.95">
+      <stop offset="0.38" stop-color="#000"/>
+      <stop offset="1" stop-color="#fff"/>
+    </radialGradient>
+    <mask id="shade" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#shadeGrad)"/></mask>
+    <radialGradient id="hiGrad" cx="0.32" cy="0.28" r="0.22">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <mask id="hilite" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#hiGrad)"/></mask>
+  </defs>
+</svg>
+
+<div class="page">
+  <div class="title"><h1>שלוש רמות עומק</h1></div>
+  <p class="lead">אותם שלושה איורים בשלוש טכניקות. <b>א</b>: הגרסה הקודמת, צבע אחיד. <b>ב</b>: צבעי מים בשכבות, עם שכבת צל, צבע שמתרכז בשוליים, והברקה. <b>ג</b>: עפרון צבעוני עם ספריית Rough.js, שמציירת קווי מילוי בכתב יד, ושכבת צל בקווים בכיוון שני.</p>
+  <div class="cols" id="grid">
+    <div class="head">א · שטוח<small>הגרסה הנוכחית</small></div>
+    <div class="head">ב · צבעי מים<small>שכבות, צל, שוליים, הברקה</small></div>
+    <div class="head">ג · עפרון צבעוני<small>Rough.js, קווי מילוי</small></div>
+  </div>
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const circ = (cx, cy, r) => `M${cx - r},${cy} a${r},${r} 0 1,0 ${2 * r},0 a${r},${r} 0 1,0 ${-2 * r},0 Z`;
+const ell = (rx, ry) => `M${-rx},0 a${rx},${ry} 0 1,0 ${2 * rx},0 a${rx},${ry} 0 1,0 ${-2 * rx},0 Z`;
+const INK = "#3b3768";
+
+// [light, dark] per colour
+const PAL = {
+  peach: ["#f8c9a8", "#e59a6e"], lav: ["#cdbff0", "#9a86d4"], pink: ["#f4b6c6", "#dc7896"],
+  blue: ["#a8cdea", "#6a9fd1"], mint: ["#b5e3d6", "#5fb69b"], yellow: ["#f7e19b", "#dfb246"],
+  glass: ["#e8f3fb", "#b3d0e8"],
+};
+
+const FIGS = [
+  { name: "תא", vb: "0 0 220 170", groups: [
+    { shapes: [{ d: "M40,85 C40,40 90,25 125,30 C170,36 190,65 185,95 C180,135 140,150 105,145 C65,140 40,125 40,85Z", c: "peach" }] },
+    { lines: ["M84,60 q-10,25 0,50", "M78,66 q-8,19 0,38", "M140,58 q12,27 0,54"], color: "#6a9fd1" },
+    { shapes: [{ d: circ(112, 85, 27), c: "lav" }, { d: circ(118, 80, 9), c: "pink" }] },
+    { t: "translate(70 120) rotate(-20)", shapes: [{ d: ell(15, 7.5), c: "yellow" }], lines: ["M-10,0 q2.5,-5 5,0 t5,0 t5,0 t5,0"] },
+    { t: "translate(158 110) rotate(25)", shapes: [{ d: ell(13, 6.5), c: "yellow" }], lines: ["M-8,0 q2,-4 4,0 t4,0 t4,0 t4,0"] },
+  ]},
+  { name: "תרופות", vb: "0 0 200 170", groups: [
+    { t: "translate(78 70) rotate(-30)", shapes: [
+      { d: "M0,-16 L-34,-16 A16,16 0 0 0 -34,16 L0,16 Z", c: "pink" },
+      { d: "M0,-16 L34,-16 A16,16 0 0 1 34,16 L0,16 Z", c: "blue" } ] },
+    { shapes: [{ d: circ(142, 112, 24), c: "yellow" }], lines: ["M126,112 L158,112"] },
+    { shapes: [{ d: circ(62, 128, 13), c: "lav" }] },
+  ]},
+  { name: "כלי מעבדה", vb: "0 0 200 170", groups: [
+    { shapes: [
+      { d: "M85,24 L85,65 L45,140 Q42,148 52,148 L148,148 Q158,148 155,140 L115,65 L115,24 Z", c: "glass" },
+      { d: "M63.7,105 Q82,99 100,105 T136.3,105 L155,140 Q158,148 148,148 L52,148 Q42,148 45,140 Z", c: "mint" },
+      { d: "M80,20 L120,20 L120,27 L80,27 Z", c: "glass" } ] },
+    { lines: ["M92,80 L100,80", "M88,92 L98,92", "M80,118 L92,118", circ(90, 125, 4), circ(110, 132, 3), circ(118, 118, 2.5), circ(102, 88, 2.5), circ(104, 52, 3)] },
+  ]},
+];
+
+// --- renderers -----------------------------------------------------------
+function flat(g, s) {
+  el("path", { d: s.d, fill: PAL[s.c][0], filter: "url(#pencil)", transform: "translate(1.3 1)" }, g);
+  el("path", { d: s.d, fill: "none", stroke: INK, "stroke-width": 1.7, "stroke-linejoin": "round", filter: "url(#rough)" }, g);
+}
+function watercolor(g, s) {
+  const [light, dark] = PAL[s.c];
+  el("path", { d: s.d, fill: light, filter: "url(#wash)", opacity: .95, transform: "translate(1.2 1)" }, g);
+  const sh = el("g", { mask: "url(#shade)" }, g);
+  el("path", { d: s.d, fill: dark, filter: "url(#wash)", opacity: .7, transform: "translate(1.2 1)" }, sh);
+  el("path", { d: s.d, fill: "none", stroke: dark, "stroke-width": 2.6, opacity: .45, filter: "url(#bleed)", transform: "translate(1.2 1)" }, g);
+  const hi = el("g", { mask: "url(#hilite)" }, g);
+  el("path", { d: s.d, fill: "#fff", opacity: .75 }, hi);
+  el("path", { d: s.d, fill: "none", stroke: INK, "stroke-width": 1.4, opacity: .9, "stroke-linejoin": "round", filter: "url(#rough)" }, g);
+}
+let seed = 1;
+function pencil(g, s, svg) {
+  const rc = rough.svg(svg);
+  const [light, dark] = PAL[s.c];
+  el("path", { d: s.d, fill: light, opacity: .5, filter: "url(#pencil)" }, g);
+  g.appendChild(rc.path(s.d, { seed: seed++, stroke: "none", fill: light, fillStyle: "hachure", hachureGap: 2.2, fillWeight: 1.3, hachureAngle: -41, roughness: 1.4 }));
+  const sh = el("g", { mask: "url(#shade)" }, g);
+  sh.appendChild(rc.path(s.d, { seed: seed++, stroke: "none", fill: dark, fillStyle: "hachure", hachureGap: 2.6, fillWeight: 1.1, hachureAngle: 48, roughness: 1.6 }));
+  g.appendChild(rc.path(s.d, { seed: seed++, stroke: INK, strokeWidth: 1.4, roughness: 0.9, bowing: 0.8 }));
+}
+function lines(g, list, color, mode, svg) {
+  for (const d of list) {
+    if (mode === "pencil") g.appendChild(rough.svg(svg).path(d, { seed: seed++, stroke: color || INK, strokeWidth: 1.1, roughness: 0.7 }));
+    else el("path", { d, fill: "none", stroke: color || INK, "stroke-width": 1.1, "stroke-linecap": "round", filter: "url(#rough)" }, g);
+  }
+}
+
+const grid = document.getElementById("grid");
+for (const fig of FIGS) {
+  const lab = document.createElement("div"); lab.className = "rowlabel";
+  lab.innerHTML = `<span class="dot"></span>${fig.name}`;
+  grid.appendChild(lab);
+  for (const mode of ["flat", "watercolor", "pencil"]) {
+    const cell = document.createElement("div"); cell.className = "cell";
+    const svg = el("svg", { viewBox: fig.vb, role: "img", "aria-label": `${fig.name} – ${mode}` }, cell);
+    for (const grp of fig.groups) {
+      const g = el("g", grp.t ? { transform: grp.t } : {}, svg);
+      for (const s of grp.shapes || []) ({ flat, watercolor, pencil })[mode](g, s, svg);
+      if (grp.lines) lines(g, grp.lines, grp.color, mode, svg);
+    }
+    grid.appendChild(cell);
+  }
+}
+</script>
+</body>
+</html>

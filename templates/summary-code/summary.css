@@ -1,0 +1,189 @@
+/* studentaid lecture summary — "code" style (קידוד): a dark editor page, A4 print.
+ * Night background, IBM Plex Sans Hebrew for prose, JetBrains Mono for structure (headings, keys, labels),
+ * one cyan accent, line figures (linefig.js), LaTeX formulas (KaTeX, ../shared/math.css).
+ * Components are documented in skeleton.html. */
+
+@font-face { font-family: "IBM Plex Sans Hebrew"; src: url("../shared/fonts/ibm-plex-sans-hebrew-hebrew-400-normal.woff2") format("woff2"); font-weight: 400;
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; font-display: block; }
+@font-face { font-family: "IBM Plex Sans Hebrew"; src: url("../shared/fonts/ibm-plex-sans-hebrew-latin-400-normal.woff2") format("woff2"); font-weight: 400;
+  unicode-range: U+0000-00FF, U+2000-206F, U+2212; font-display: block; }
+@font-face { font-family: "IBM Plex Sans Hebrew"; src: url("../shared/fonts/ibm-plex-sans-hebrew-hebrew-600-normal.woff2") format("woff2"); font-weight: 600;
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; font-display: block; }
+@font-face { font-family: "IBM Plex Sans Hebrew"; src: url("../shared/fonts/ibm-plex-sans-hebrew-latin-600-normal.woff2") format("woff2"); font-weight: 600;
+  unicode-range: U+0000-00FF, U+2000-206F, U+2212; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("../shared/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-display: block; }
+
+:root {
+  --bg: #0b0f14;
+  --panel: #121922;
+  --panel2: #17202b;
+  --line: #263241;
+  --ink: #dbe4ee;
+  --ink-soft: #7d8b9c;
+  --acc: #36d0de;
+  --fill: rgba(54, 208, 222, 0.10);
+  --warn: #e6b450;     /* exam */
+  --ok: #8fd16a;       /* plus */
+  --bad: #f07178;      /* minus */
+  --mono: "JetBrains Mono", "IBM Plex Sans Hebrew", ui-monospace, monospace;   /* Hebrew inside mono labels: Plex */
+}
+
+@page {
+  size: A4;
+  margin: 20mm 17mm 19mm 17mm;
+  background-color: #0b0f14;   /* dark to the paper's edge */
+  /* the summary overrides this with: @page { @bottom-right { content: "<קורס> · <הרצאה>"; } } */
+  @bottom-right { content: ""; font-family: "IBM Plex Sans Hebrew", sans-serif; font-size: 8pt; color: #7d8b9c; }
+  @bottom-left { content: "ln " counter(page); font-family: "JetBrains Mono", monospace; font-size: 8pt; color: #36d0de; }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: var(--bg); }
+body {
+  margin: 0; color: var(--ink);
+  font-family: "IBM Plex Sans Hebrew", sans-serif; font-weight: 400; font-size: 10pt; line-height: 1.75;
+}
+@media screen {
+  html { background: #05080b; }
+  body { width: 210mm; min-height: 297mm; margin: 24px auto; padding: 20mm 17mm 19mm; background: var(--bg); box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
+}
+
+/* ---------- header: an editor tab bar ---------- */
+.doc-meta {
+  display: flex; justify-content: space-between; gap: 8mm; font-family: var(--mono); font-size: 7.5pt; color: var(--ink-soft);
+  background: var(--panel); border: 0.25mm solid var(--line); border-radius: 1.5mm 1.5mm 0 0; padding: 1mm 3mm;
+}
+.doc-meta > span { unicode-bidi: plaintext; }
+.doc-meta > span:first-child::before { content: "● "; color: var(--acc); }
+/* markdown marks (#, ##, //) are isolated so they sit at the start of a Hebrew line, not its end */
+.doc-title h1::before, h2.sec::before, h3.sub::before, .callout > .tab::before, figure.fig figcaption::before,
+.kv i::before, .formula .where::before { display: inline-block; direction: ltr; margin: 0 0 0 0.5em; }
+html[dir="ltr"] .doc-title h1::before, html[dir="ltr"] h2.sec::before, html[dir="ltr"] h3.sub::before,
+html[dir="ltr"] .callout > .tab::before, html[dir="ltr"] figure.fig figcaption::before,
+html[dir="ltr"] .kv i::before, html[dir="ltr"] .formula .where::before { margin: 0 0.5em 0 0; }
+.doc-title { background: var(--panel2); border: 0.25mm solid var(--line); border-top: 0; border-radius: 0 0 1.5mm 1.5mm; padding: 3mm 4mm; margin: 0 0 6mm; }
+.doc-title h1 { margin: 0; font-size: 20pt; line-height: 1.25; font-weight: 600; }
+.doc-title h1::before { content: "#"; font-family: var(--mono); color: var(--acc); font-weight: 500; }
+
+/* ---------- sections: markdown headings ---------- */
+h2.sec { font-size: 13pt; font-weight: 600; margin: 7mm 0 2.5mm; break-after: avoid; }
+h2.sec::before { content: "##"; font-family: var(--mono); color: var(--acc); font-weight: 500; }
+h3.sub { font-size: 10.8pt; font-weight: 600; margin: 4mm 0 1mm; color: var(--ink); break-after: avoid; }
+h3.sub::before { content: "###"; font-family: var(--mono); color: var(--ink-soft); font-weight: 400; }
+
+p { margin: 0 0 3mm; orphans: 3; widows: 3; break-inside: avoid; }
+/* A paragraph or list item never splits across pages: the page ends short and the next one starts with the heading/paragraph
+   (headings keep with what follows via break-after: avoid on h2/h3). */
+li, dd, blockquote { break-inside: avoid; }
+b, strong { font-weight: 600; color: #fff; }
+
+.en { direction: ltr; unicode-bidi: isolate; color: var(--acc); }
+.ltr { direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-family: var(--mono); font-size: 0.9em; }
+code, .kw { font-family: var(--mono); font-size: 0.88em; color: var(--acc); background: var(--panel2); border-radius: 1mm; padding: 0 1mm; direction: ltr; unicode-bidi: isolate; }
+
+/* ---------- definitions: key — value ---------- */
+ol.terms { list-style: none; padding: 0; margin: 0 0 3mm; counter-reset: t; background: var(--panel); border: 0.25mm solid var(--line); border-radius: 1.5mm; }
+ol.terms > li {
+  counter-increment: t; position: relative; padding: 1.1mm 11mm 1.1mm 3mm; break-inside: avoid;
+  border-bottom: 0.25mm solid var(--line);
+}
+ol.terms > li:last-child { border-bottom: 0; }
+ol.terms > li::before {
+  content: counter(t, decimal-leading-zero); position: absolute; right: 3mm; top: 1.3mm;
+  font-family: var(--mono); font-size: 8pt; color: var(--ink-soft);
+}
+ol.terms > li > b:first-child { color: var(--acc); }
+
+/* key = value lines (constants, parameters, rules of thumb), always left to right */
+.kv {
+  direction: ltr; text-align: left; font-family: var(--mono); font-size: 8.8pt; line-height: 1.85;
+  background: var(--panel); border: 0.25mm solid var(--line); border-radius: 1.5mm; padding: 1.5mm 4mm; margin: 1mm 0 3.5mm;
+  break-inside: avoid;
+}
+.kv > div { display: flex; gap: 3mm; }
+.kv b { color: var(--acc); font-weight: 500; }
+.kv i { font-style: normal; color: var(--ink-soft); margin-left: auto; direction: rtl; unicode-bidi: isolate; font-family: "IBM Plex Sans Hebrew", sans-serif; }
+.kv i::before { content: "#"; font-family: var(--mono); }
+
+/* ---------- bullet points ---------- */
+ul.pts { list-style: none; padding: 0; margin: 0 0 3mm; }
+ul.pts > li { position: relative; padding-right: 5mm; margin-bottom: 0.6mm; }
+ul.pts > li::before { content: "›"; position: absolute; right: 0.5mm; color: var(--acc); font-family: var(--mono); }
+ul.pts.plus > li::before { content: "+"; color: var(--ok); }
+ul.pts.minus > li::before { content: "-"; color: var(--bad); }
+
+/* ---------- callouts: comment blocks ---------- */
+.callout {
+  position: relative; margin: 3.5mm 0; padding: 1.5mm 4mm 1.5mm; break-inside: avoid;
+  background: var(--panel); border: 0.25mm solid var(--line); border-inline-start: 0.8mm solid var(--acc); border-radius: 1.5mm;
+}
+.callout > .tab { display: block; font-family: var(--mono); font-size: 8pt; color: var(--acc); margin-bottom: 0.5mm; }
+.callout > .tab::before { content: "//"; }
+.callout.exam { border-inline-start-color: var(--warn); }
+.callout.exam > .tab { color: var(--warn); }
+.callout.exam > .tab::before { content: "# exam"; }
+.callout.example { border-inline-start-color: var(--ink-soft); }
+.callout.example > .tab { color: var(--ink-soft); }
+.callout.example > .tab::before { content: ">"; }
+.callout p:last-child { margin-bottom: 0.5mm; }
+
+.callout, table.nb, .formula, .kv, h2.sec, h3.sub, ol.terms, .cols2 { clear: both; }
+
+/* ---------- formulas (LaTeX via KaTeX) ---------- */
+.formula {
+  direction: ltr; margin: 2.5mm 0 3.5mm; padding: 1.5mm 5mm; text-align: center; break-inside: avoid;
+  background: var(--panel2); border: 0.25mm solid var(--line); border-radius: 1.5mm;
+}
+.formula .where { display: block; direction: rtl; text-align: right; font-size: 8.5pt; color: var(--ink-soft); }
+.formula .where::before { content: "#"; font-family: var(--mono); color: var(--acc); }
+html[dir="ltr"] .formula .where { direction: ltr; text-align: left; }
+
+/* ---------- figures ---------- */
+figure.fig { margin: 1mm 0 3.5mm; text-align: center; break-inside: avoid; background: var(--panel); border: 0.25mm solid var(--line); border-radius: 1.5mm; padding: 2mm 2mm 1.5mm; }
+figure.fig.side { float: left; width: 66mm; margin: 0 0 2mm 5mm; }
+figure.fig.wide { clear: both; width: 100%; }
+figure.fig.wide.narrow { width: 72%; margin-inline: auto; }
+figure.fig svg { width: 100%; height: auto; display: block; overflow: visible; }
+figure.fig figcaption { margin-top: 1mm; font-size: 8pt; color: var(--ink-soft); }
+figure.fig figcaption::before { content: "//"; font-family: var(--mono); color: var(--acc); }
+.clear { clear: both; }
+
+/* linefig.js drawing classes */
+svg.lf { --c: var(--ink); }
+.lf-shape { fill: var(--c); fill-opacity: 0.14; stroke: var(--c); stroke-width: 1; stroke-linejoin: round; }
+.lf-stroke { fill: none; stroke: var(--c); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.lf-line { fill: none; stroke: var(--ink); stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; }
+.lf-dot { fill: var(--c); }
+.lf-axis { fill: none; stroke: var(--ink-soft); stroke-width: 1; stroke-linecap: round; }
+.lf-grid { stroke: var(--line); stroke-width: 0.6; }
+.lf-ref { stroke: var(--ink-soft); stroke-width: 0.8; }
+.lf-curve { fill: none; stroke: var(--c); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lf-mark { fill: var(--bg); stroke: var(--acc); stroke-width: 1.2; }
+.dash { stroke-dasharray: 4 3; }
+.lf-lbl { font-family: "IBM Plex Sans Hebrew", sans-serif; font-size: 10px; fill: var(--ink); text-anchor: middle; }
+.lf-lbl.en { font-family: "JetBrains Mono", monospace; font-size: 8.5px; direction: ltr; }
+.lf-lbl.big { font-size: 12px; font-weight: 600; }
+.lf-lbl.tick { font-size: 7.5px; fill: var(--ink-soft); }
+.lf-lbl.axis { font-size: 8.5px; fill: var(--acc); }
+.lf-lbl.start { text-anchor: start; } .lf-lbl.end { text-anchor: end; }
+.lf-lbl[class*="c-"] { fill: var(--c); }
+.c-ink { --c: var(--ink); }  .c-blue { --c: #36d0de; } .c-glass { --c: #9fb3c8; } .c-mint { --c: #5fe0b0; }
+.c-green { --c: #8fd16a; }   .c-yellow { --c: #e6b450; } .c-peach { --c: #f29e74; } .c-pink { --c: #f07178; } .c-lav { --c: #b9a6ff; }
+
+/* ---------- table ---------- */
+table.nb { width: 100%; border-collapse: separate; border-spacing: 0; margin: 1mm 0 3.5mm; font-size: 9pt; break-inside: avoid;
+  background: var(--panel); border: 0.25mm solid var(--line); border-radius: 1.5mm; overflow: hidden; }
+table.nb th { font-family: var(--mono); font-weight: 500; font-size: 8pt; color: var(--acc); background: var(--panel2); }
+table.nb th, table.nb td { border-bottom: 0.25mm solid var(--line); padding: 1mm 2.5mm; text-align: right; vertical-align: top; }
+table.nb tr:last-child td { border-bottom: 0; }
+
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+
+/* ---------- English summaries (html dir="ltr") ---------- */
+html[dir="ltr"] ol.terms > li { padding: 1.1mm 3mm 1.1mm 11mm; }
+html[dir="ltr"] ol.terms > li::before { right: auto; left: 3mm; }
+html[dir="ltr"] ul.pts > li { padding-right: 0; padding-left: 5mm; }
+html[dir="ltr"] ul.pts > li::before { right: auto; left: 0.5mm; }
+html[dir="ltr"] .kv i { direction: ltr; font-family: var(--mono); }
+html[dir="ltr"] figure.fig.side { float: right; margin: 0 0 2mm 5mm; }
+html[dir="ltr"] table.nb th, html[dir="ltr"] table.nb td { text-align: left; }

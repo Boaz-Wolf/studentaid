@@ -1,0 +1,204 @@
+/* studentaid lecture summary — "notebook" style, A4 print.
+ * Components are documented in skeleton.html. Colours match watercolor.js. */
+
+@font-face {
+  font-family: "Playpen Sans Hebrew";
+  src: url("fonts/PlaypenSansHebrew-VF.ttf") format("truetype");
+  font-weight: 100 800;
+  font-display: block;
+}
+
+:root {
+  --ink: #3b3768;
+  --ink-soft: #6a678a;
+  --paper: #fdfdfb;
+  --grid: #e4e7eb;
+  --hl: #c5e3a5;       /* green highlighter */
+  --pink: #f4b6c6;
+  --blue: #a8cdea;
+  --lav: #cdbff0;
+  --yellow: #f7e19b;
+  --term: #4f7a3a;     /* English terms inside Hebrew text */
+  --cell: 5mm;         /* notebook square */
+}
+
+@page {
+  size: A4;
+  margin: 22mm 18mm 20mm 18mm;
+  /* the summary overrides this with: @page { @bottom-right { content: "ביורוקחות · שיעור 5"; } } */
+  @bottom-right {
+    content: "";
+    font-family: "Playpen Sans Hebrew", sans-serif;
+    font-size: 8.5pt;
+    color: #6a678a;
+  }
+  @bottom-left {
+    content: counter(page);
+    font-family: "Playpen Sans Hebrew", sans-serif;
+    font-size: 9pt;
+    color: #6a678a;
+  }
+}
+
+* { box-sizing: border-box; }
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 0.25mm, transparent 0.25mm),
+    linear-gradient(90deg, var(--grid) 0.25mm, transparent 0.25mm);
+  background-size: var(--cell) var(--cell);
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Playpen Sans Hebrew", sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.95;
+  word-spacing: 0.16em;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+}
+/* on screen: show it as a sheet */
+@media screen {
+  html { background: #eceae4; }
+  body {
+    width: 210mm; min-height: 297mm; margin: 24px auto; padding: 22mm 18mm 20mm;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 0.25mm, transparent 0.25mm),
+      linear-gradient(90deg, var(--grid) 0.25mm, transparent 0.25mm);
+    background-size: var(--cell) var(--cell);
+    box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 8px 24px rgba(0,0,0,.08);
+  }
+}
+
+/* ---------- header ---------- */
+.doc-meta {
+  display: flex; justify-content: space-between; gap: 8mm;
+  font-size: 9pt; color: var(--ink-soft); margin-bottom: 1mm;
+}
+.doc-title { display: flex; align-items: center; gap: 4mm; margin: 0 0 5mm; }
+.doc-title::before, .doc-title::after {
+  content: ""; height: 3mm; background: var(--hl); border-radius: 1.5mm; flex: 1;
+}
+.doc-title::before { flex: 0 0 8mm; }
+.doc-title h1 { margin: 0; font-size: 26pt; line-height: 1.15; font-weight: 700; text-align: center; }
+
+/* ---------- sections ---------- */
+h2.sec {
+  display: flex; align-items: center; gap: 2.5mm;
+  font-size: 14pt; font-weight: 700; margin: 6mm 0 2.5mm;
+  break-after: avoid;
+}
+h2.sec::before { content: ""; width: 3mm; height: 3mm; border-radius: 50%; background: var(--ink); flex: none; }
+h2.sec::after { content: ""; flex: 1; height: 2.2mm; background: var(--hl); border-radius: 1.1mm; }
+
+h3.sub {
+  display: inline-block; font-size: 11.5pt; font-weight: 700; margin: 3mm 0 1mm;
+  background: linear-gradient(transparent 55%, var(--hl) 55%, var(--hl) 92%, transparent 92%);
+  padding: 0 1mm; break-after: avoid;
+}
+
+p { margin: 0 0 3.5mm; orphans: 3; widows: 3; break-inside: avoid; }
+/* A paragraph or list item never splits across pages: the page ends short and the next one starts with the heading/paragraph
+   (headings keep with what follows via break-after: avoid on h2/h3). */
+li, dd, blockquote { break-inside: avoid; }
+b, strong { font-weight: 700; }
+
+/* English / Latin inside Hebrew: isolate direction, tint as a term */
+.en { direction: ltr; unicode-bidi: isolate; color: var(--term); }
+.ltr { direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+
+/* ---------- numbered terms: ① term: definition ---------- */
+ol.terms { list-style: none; padding: 0; margin: 0 0 2mm; counter-reset: t; }
+ol.terms > li { counter-increment: t; position: relative; padding-right: 7.5mm; margin-bottom: 1.5mm; break-inside: avoid; }
+ol.terms > li::before {
+  content: counter(t);
+  position: absolute; right: 0; top: 0.9mm;
+  width: 5mm; height: 5mm; border: 0.35mm solid var(--ink); border-radius: 50%;
+  display: grid; place-items: center; font-size: 8pt; line-height: 1; font-weight: 600;
+}
+
+/* ---------- bullet points ---------- */
+ul.pts { list-style: none; padding: 0; margin: 0 0 2mm; }
+ul.pts > li { position: relative; padding-right: 5mm; margin-bottom: 0.8mm; }
+ul.pts > li::before { content: "✧"; position: absolute; right: 0; color: var(--ink-soft); }
+ul.pts.plus > li::before { content: "+"; font-weight: 700; color: var(--term); }
+ul.pts.minus > li::before { content: "−"; font-weight: 700; color: #c0567a; }
+
+/* ---------- callouts with a tab ---------- */
+/* Nothing may stick out of the box, or Chrome splits it at page breaks (tab left behind / cut in half).
+   So the tab sits in normal flow at the top, and the frame (::before) starts at the tab's middle. */
+.callout {
+  position: relative; margin: 3mm 0 3mm; padding: 0 4mm 2mm;
+  break-inside: avoid;
+}
+.callout::before {
+  content: ""; position: absolute; inset: 3mm 0 0 0; z-index: 0;
+  border: 0.35mm solid var(--ink-soft); border-radius: 2mm;
+}
+.callout > * { position: relative; z-index: 1; }
+.callout > .tab {
+  display: table; margin: 0 0 1mm 0;
+  padding: 0 3mm; border-radius: 1.2mm; background: var(--hl);
+  font-size: 9.5pt; font-weight: 700; line-height: 6mm;
+}
+.callout.exam::before { border-color: #d98aa3; }
+.callout.exam > .tab    { background: var(--pink); }
+.callout.example > .tab { background: var(--blue); }
+.callout.lecture > .tab { background: var(--lav); }
+.callout p:last-child { margin-bottom: 1mm; }
+
+/* A floated side figure must never end up beside a box, table or heading: those start below it.
+   (Chrome otherwise wraps a callout around the float and the page looks accidental.) */
+.callout, table.nb, .formula, h2.sec, h3.sub, ol.terms, .cols2 { clear: both; }
+
+/* ---------- figures ---------- */
+figure.fig { margin: 1mm 0 3mm; text-align: center; break-inside: avoid; }
+figure.fig.side { float: left; width: 62mm; margin: 0 0 2mm 5mm; }   /* RTL page: picture sits on the left */
+figure.fig.wide { clear: both; width: 100%; }
+figure.fig.wide.narrow { width: 70%; margin-inline: auto; }   /* tall wide figures: keep the page balanced */
+figure.fig svg { width: 100%; height: auto; display: block; overflow: visible; }
+figure.fig figcaption {
+  display: inline-block; margin-top: 1mm; padding: 0 3mm;
+  background: var(--hl); border-radius: 1.2mm; font-size: 8.5pt; font-weight: 600;
+}
+.clear { clear: both; }
+.wc-lbl { font-family: "Playpen Sans Hebrew", sans-serif; font-size: 11px; fill: var(--ink); text-anchor: middle; }
+.wc-lbl.en { font-size: 10px; direction: ltr; }
+.wc-lbl.big { font-size: 13px; font-weight: 600; }
+
+/* ---------- formula ---------- */
+.formula {
+  direction: ltr; text-align: center; margin: 2mm auto 3mm; padding: 1.5mm 5mm;
+  width: fit-content; border: 0.35mm dashed var(--ink-soft); border-radius: 2mm;
+  font-size: 11.5pt; break-inside: avoid;
+}
+.formula:has(.tag) { min-width: 55%; padding-inline: 6mm 4mm; }   /* a numbered equation (\tag): room for its number */
+
+/* ---------- notebook table ---------- */
+table.nb { width: 100%; border-collapse: collapse; margin: 1mm 0 3mm; font-size: 9.5pt; break-inside: avoid; }
+table.nb th { background: var(--hl); font-weight: 700; }
+table.nb th, table.nb td { border: 0.3mm solid var(--ink-soft); padding: 1mm 2mm; text-align: right; vertical-align: top; }
+
+/* ---------- source references & uncertainty ---------- */
+.src {
+  font-size: 7.5pt; color: var(--ink-soft); white-space: nowrap;
+  border: 0.25mm solid #c9c7d8; border-radius: 1mm; padding: 0 1mm; margin: 0 0.8mm;
+  direction: ltr; unicode-bidi: isolate;
+}
+.unsure { text-decoration: underline dotted var(--ink-soft); text-underline-offset: 1mm; }
+.unsure::after { content: " (?)"; font-size: 8pt; color: var(--ink-soft); }
+
+/* two-column block for short side-by-side content */
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+
+/* ---------- English summaries (html dir="ltr", skill summarize-en): mirror the direction-dependent rules ---------- */
+html[dir="ltr"] ol.terms > li { padding-right: 0; padding-left: 7.5mm; }
+html[dir="ltr"] ol.terms > li::before { right: auto; left: 0; }
+html[dir="ltr"] ul.pts > li { padding-right: 0; padding-left: 5mm; }
+html[dir="ltr"] ul.pts > li::before { right: auto; left: 0; }
+html[dir="ltr"] figure.fig.side { float: right; margin: 0 0 2mm 5mm; }   /* LTR page: picture sits on the right */
+html[dir="ltr"] table.nb th, html[dir="ltr"] table.nb td { text-align: left; }

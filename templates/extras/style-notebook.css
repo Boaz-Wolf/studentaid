@@ -1,0 +1,3 @@
+/* Quiz and flashcards in the notebook style (מילולי): the templates' own look; only the face is added here.
+   build_page() inlines the url() below as a data URI. */
+@font-face { font-family: "Playpen Sans Hebrew"; src: url("../summary/fonts/PlaypenSansHebrew-VF.ttf") format("truetype"); font-weight: 100 800; }

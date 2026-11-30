@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVG Illustrations</title>
+<link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Hebrew:wght@300..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #3b3768;
+    --ink-soft: #6a678a;
+    --paper: #fdfdfb;
+    --grid: #e3e6ea;
+    --hl: #c5e3a5;
+    --pink: #f4b6c6;
+    --pink-d: #e893ab;
+    --blue: #a8cdea;
+    --blue-d: #7fb2dc;
+    --green: #bfe0a6;
+    --yellow: #f7e19b;
+    --lav: #cdbff0;
+    --peach: #f8c9a8;
+    --mint: #b5e3d6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 60px;
+    background: #eceae4; color: var(--ink);
+    font-family: 'Playpen Sans Hebrew', sans-serif;
+  }
+  .page {
+    max-width: 1000px; margin: 0 auto;
+    background-color: var(--paper);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 18px 18px;
+    border-radius: 4px; padding: 26px 26px 34px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 6px 18px rgba(0,0,0,.06);
+  }
+  .title { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .title::before, .title::after { content: ""; height: 10px; background: var(--hl); border-radius: 5px; flex: 1; }
+  .title::before { flex: 0 0 26px; }
+  .title h1 { margin: 0; font-size: clamp(28px, 5vw, 40px); font-weight: 700; }
+  .lead { margin: 0 0 22px; font-size: 15px; color: var(--ink-soft); }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 26px 22px; }
+  .gallery figure { margin: 0; min-width: 0; text-align: center; }
+  .gallery figure.wide { grid-column: 1 / -1; }
+  svg { width: 100%; height: auto; display: block; overflow: visible; }
+  figcaption {
+    display: inline-block; margin-top: 6px; padding: 1px 12px;
+    background: var(--hl); border-radius: 5px; font-size: 14px; font-weight: 600;
+  }
+  /* drawing styles */
+  .c { filter: url(#pencil); stroke: none; transform: translate(1.3px, 1px); }
+  .k { fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; filter: url(#rough); }
+  .k.thin { stroke-width: 1.1; }
+  .k.dash { stroke-dasharray: 4 4; stroke-width: 1.1; }
+  .chr { fill: none; stroke-width: 3.6; stroke-linecap: round; filter: url(#rough); }
+  .hatch { fill: url(#hatch); filter: url(#rough); }
+  .lbl { font-family: 'Playpen Sans Hebrew', sans-serif; font-size: 11px; fill: var(--ink); text-anchor: middle; }
+  .lbl.en { font-size: 10px; direction: ltr; }
+  .lbl.big { font-size: 13px; font-weight: 600; }
+</style>
+</head>
+<body>
+<!-- shared filters, patterns and small shapes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1200" height="800">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="pencil" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1200" height="800">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.35" result="a"/>
+      <feComposite in="SourceGraphic" in2="a" operator="in" result="g"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="2" result="w"/>
+      <feDisplacementMap in="g" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#3b3768" stroke-width="0.8" opacity=".28"/>
+    </pattern>
+    <path id="xch" d="M-4.5,-7 Q0,0 4.5,7 M4.5,-7 Q0,0 -4.5,7"/>
+    <path id="chL" d="M4,-6 Q-3,0 4,6"/>
+    <path id="chR" d="M-4,-6 Q3,0 -4,6"/>
+  </defs>
+</svg>
+
+<div class="page">
+  <div class="title"><h1>איורים בסגנון מחברת</h1></div>
+  <p class="lead">דוגמאות SVG שצוירו בקוד: קו דיו "רועד", מילוי בצבעי עפרון פסטל עם גרעיניות, והצללה בקווקוו. התוויות הן טקסט אמיתי בפונט Playpen Sans Hebrew.</p>
+
+  <div class="gallery">
+
+    <!-- 1. Mitosis (wide) -->
+    <figure class="wide">
+      <svg viewBox="0 0 540 160" role="img" aria-label="שלבי מיטוזה">
+        <!-- prophase -->
+        <circle class="c" cx="75" cy="75" r="48" fill="var(--peach)" opacity=".75"/>
+        <circle class="k" cx="75" cy="75" r="48"/>
+        <circle class="c" cx="75" cy="75" r="27" fill="var(--lav)" opacity=".55"/>
+        <circle class="k dash" cx="75" cy="75" r="27"/>
+        <use href="#xch" class="chr" stroke="var(--pink-d)" transform="translate(63 66) rotate(20)"/>
+        <use href="#xch" class="chr" stroke="var(--blue-d)" transform="translate(86 64) rotate(-30)"/>
+        <use href="#xch" class="chr" stroke="var(--blue-d)" transform="translate(68 88) rotate(60)"/>
+        <use href="#xch" class="chr" stroke="var(--pink-d)" transform="translate(88 86) rotate(10)"/>
+        <path class="k" d="M128,75 Q140,70 152,75 M146,70 L152,75 L146,80"/>
+
+        <!-- metaphase -->
+        <circle class="c" cx="205" cy="75" r="48" fill="var(--peach)" opacity=".75"/>
+        <circle class="k" cx="205" cy="75" r="48"/>
+        <g class="k thin" opacity=".7">
+          <path d="M168,75 L205,52 M168,75 L205,67 M168,75 L205,83 M168,75 L205,98"/>
+          <path d="M242,75 L205,52 M242,75 L205,67 M242,75 L205,83 M242,75 L205,98"/>
+        </g>
+        <path class="k" d="M164,71 L172,79 M172,71 L164,79 M238,71 L246,79 M246,71 L238,79"/>
+        <use href="#xch" class="chr" stroke="var(--pink-d)" transform="translate(205 52)"/>
+        <use href="#xch" class="chr" stroke="var(--blue-d)" transform="translate(205 67)"/>
+        <use href="#xch" class="chr" stroke="var(--pink-d)" transform="translate(205 83)"/>
+        <use href="#xch" class="chr" stroke="var(--blue-d)" transform="translate(205 98)"/>
+        <path class="k" d="M258,75 Q268,70 278,75 M272,70 L278,75 L272,80"/>
+
+        <!-- anaphase -->
+        <ellipse class="c" cx="335" cy="75" rx="54" ry="45" fill="var(--peach)" opacity=".75"/>
+        <ellipse class="k" cx="335" cy="75" rx="54" ry="45"/>
+        <g class="k thin" opacity=".7">
+          <path d="M292,75 L316,56 M292,75 L314,69 M292,75 L314,81 M292,75 L316,94"/>
+          <path d="M378,75 L354,56 M378,75 L356,69 M378,75 L356,81 M378,75 L354,94"/>
+        </g>
+        <path class="k" d="M288,71 L296,79 M296,71 L288,79 M374,71 L382,79 M382,71 L374,79"/>
+        <use href="#chL" class="chr" stroke="var(--pink-d)" transform="translate(318 56)"/>
+        <use href="#chL" class="chr" stroke="var(--blue-d)" transform="translate(316 69)"/>
+        <use href="#chL" class="chr" stroke="var(--pink-d)" transform="translate(316 81)"/>
+        <use href="#chL" class="chr" stroke="var(--blue-d)" transform="translate(318 94)"/>
+        <use href="#chR" class="chr" stroke="var(--pink-d)" transform="translate(352 56)"/>
+        <use href="#chR" class="chr" stroke="var(--blue-d)" transform="translate(354 69)"/>
+        <use href="#chR" class="chr" stroke="var(--pink-d)" transform="translate(354 81)"/>
+        <use href="#chR" class="chr" stroke="var(--blue-d)" transform="translate(352 94)"/>
+        <path class="k" d="M392,75 Q400,70 408,75 M402,70 L408,75 L402,80"/>
+
+        <!-- telophase -->
+        <path class="c" fill="var(--peach)" opacity=".75" d="M445,41 C425,41 411,57 411,75 C411,93 425,109 445,109 C458,109 463,100 470,100 C477,100 482,109 495,109 C515,109 529,93 529,75 C529,57 515,41 495,41 C482,41 477,50 470,50 C463,50 458,41 445,41Z"/>
+        <path class="k" d="M445,41 C425,41 411,57 411,75 C411,93 425,109 445,109 C458,109 463,100 470,100 C477,100 482,109 495,109 C515,109 529,93 529,75 C529,57 515,41 495,41 C482,41 477,50 470,50 C463,50 458,41 445,41Z"/>
+        <circle class="c" cx="443" cy="75" r="16" fill="var(--lav)"/>
+        <circle class="k" cx="443" cy="75" r="16"/>
+        <circle class="c" cx="497" cy="75" r="16" fill="var(--lav)"/>
+        <circle class="k" cx="497" cy="75" r="16"/>
+        <path class="chr" stroke="var(--pink-d)" stroke-width="2.4" d="M435,70 q4,-4 8,0 t8,0 M437,81 q4,4 8,0"/>
+        <path class="chr" stroke="var(--blue-d)" stroke-width="2.4" d="M489,70 q4,-4 8,0 t8,0 M491,81 q4,4 8,0"/>
+
+        <text class="lbl big" x="75" y="146">פרופאזה</text>
+        <text class="lbl big" x="205" y="146">מטאפאזה</text>
+        <text class="lbl big" x="335" y="146">אנאפאזה</text>
+        <text class="lbl big" x="470" y="146">טלופאזה</text>
+      </svg>
+      <figcaption>שלבי מיטוזה</figcaption>
+    </figure>
+
+    <!-- 2. Animal cell -->
+    <figure>
+      <svg viewBox="0 0 220 170" role="img" aria-label="תא בעל חיים">
+        <path class="c" fill="var(--peach)" opacity=".7" d="M40,85 C40,40 90,25 125,30 C170,36 190,65 185,95 C180,135 140,150 105,145 C65,140 40,125 40,85Z"/>
+        <path class="k" d="M40,85 C40,40 90,25 125,30 C170,36 190,65 185,95 C180,135 140,150 105,145 C65,140 40,125 40,85Z"/>
+        <path class="k thin" stroke="var(--blue-d)" style="stroke:var(--blue-d)" d="M84,60 q-10,25 0,50 M78,66 q-8,19 0,38 M140,58 q12,27 0,54"/>
+        <circle class="c" cx="112" cy="85" r="27" fill="var(--lav)"/>
+        <circle class="k" cx="112" cy="85" r="27"/>
+        <circle class="c" cx="118" cy="80" r="9" fill="var(--pink-d)"/>
+        <circle class="k thin" cx="118" cy="80" r="9"/>
+        <g transform="translate(70 120) rotate(-20)">
+          <ellipse class="c" rx="15" ry="7.5" fill="var(--pink)"/>
+          <ellipse class="k" rx="15" ry="7.5"/>
+          <path class="k thin" d="M-10,0 q2.5,-5 5,0 t5,0 t5,0 t5,0"/>
+        </g>
+        <g transform="translate(158 110) rotate(25)">
+          <ellipse class="c" rx="13" ry="6.5" fill="var(--pink)"/>
+          <ellipse class="k" rx="13" ry="6.5"/>
+          <path class="k thin" d="M-8,0 q2,-4 4,0 t4,0 t4,0 t4,0"/>
+        </g>
+        <g fill="var(--ink)" opacity=".55">
+          <circle cx="60" cy="72" r="1.6"/><circle cx="150" cy="50" r="1.6"/><circle cx="95" cy="128" r="1.6"/>
+          <circle cx="166" cy="82" r="1.6"/><circle cx="118" cy="128" r="1.6"/><circle cx="62" cy="98" r="1.6"/>
+        </g>
+        <path class="k thin" d="M125,72 L168,22"/><text class="lbl" x="180" y="18">גרעין</text>
+        <path class="k thin" d="M60,123 L22,150"/><text class="lbl" x="30" y="163">מיטוכונדריה</text>
+        <path class="k thin" d="M57,48 L30,24"/><text class="lbl" x="28" y="17">קרום התא</text>
+      </svg>
+      <figcaption>תא בעל חיים</figcaption>
+    </figure>
+
+    <!-- 3. DNA (built by script) -->
+    <figure>
+      <svg id="dna" viewBox="0 0 220 170" role="img" aria-label="סליל DNA"></svg>
+      <figcaption>סליל <span dir="ltr">DNA</span></figcaption>
+    </figure>
+
+    <!-- 4. Flask -->
+    <figure>
+      <svg viewBox="0 0 200 170" role="img" aria-label="ארלנמאייר">
+        <path class="c" fill="var(--mint)" d="M63.7,105 Q82,99 100,105 T136.3,105 L155,140 Q158,148 148,148 L52,148 Q42,148 45,140 Z"/>
+        <path class="hatch" d="M63.7,105 Q82,99 100,105 T136.3,105 L155,140 Q158,148 148,148 L52,148 Q42,148 45,140 Z" opacity=".6"/>
+        <path class="k" d="M85,24 L85,65 L45,140 Q42,148 52,148 L148,148 Q158,148 155,140 L115,65 L115,24"/>
+        <path class="k" d="M80,20 L120,20 L120,26 L80,26 Z"/>
+        <path class="k thin" d="M63.7,105 Q82,99 100,105 T136.3,105"/>
+        <path class="k thin" d="M92,80 L100,80 M88,92 L98,92 M80,116 L92,116"/>
+        <g class="k thin">
+          <circle cx="90" cy="125" r="4"/><circle cx="110" cy="132" r="3"/><circle cx="118" cy="118" r="2.5"/>
+          <circle cx="102" cy="88" r="2.5"/><circle cx="96" cy="70" r="2"/><circle cx="104" cy="50" r="3"/>
+        </g>
+        <path class="k thin" style="stroke:var(--ink-soft)" d="M130,40 q8,-6 4,-14 M140,52 q6,-4 3,-10"/>
+      </svg>
+      <figcaption>ארלנמאייר</figcaption>
+    </figure>
+
+    <!-- 5. Pills -->
+    <figure>
+      <svg viewBox="0 0 200 170" role="img" aria-label="כמוסה וטבליות">
+        <g transform="translate(78 70) rotate(-30)">
+          <path class="c" fill="var(--pink)" d="M0,-16 L-34,-16 A16,16 0 0 0 -34,16 L0,16 Z"/>
+          <path class="c" fill="var(--blue)" d="M0,-16 L34,-16 A16,16 0 0 1 34,16 L0,16 Z"/>
+          <path class="hatch" d="M0,4 L34,4 A16,16 0 0 1 34,16 L0,16 Z"/>
+          <path class="k" d="M-34,-16 L34,-16 A16,16 0 0 1 34,16 L-34,16 A16,16 0 0 1 -34,-16 Z M0,-16 L0,16"/>
+          <path class="k thin" style="stroke:#fff" stroke-width="2.5" d="M-38,-8 L-22,-10"/>
+        </g>
+        <circle class="c" cx="142" cy="112" r="24" fill="var(--yellow)"/>
+        <circle class="k" cx="142" cy="112" r="24"/>
+        <circle class="k thin" cx="142" cy="112" r="18"/>
+        <path class="k" d="M128,112 L156,112"/>
+        <circle class="c" cx="62" cy="128" r="13" fill="var(--lav)"/>
+        <circle class="k" cx="62" cy="128" r="13"/>
+        <path class="k thin" style="stroke:#fff" stroke-width="2.2" d="M55,122 q3,-3 7,-3"/>
+        <g fill="var(--ink)" opacity=".5"><circle cx="112" cy="36" r="1.5"/><circle cx="178" cy="78" r="1.5"/><circle cx="30" cy="96" r="1.5"/></g>
+      </svg>
+      <figcaption>כמוסה וטבליות</figcaption>
+    </figure>
+
+    <!-- 6. Concentration-time -->
+    <figure>
+      <svg viewBox="0 0 220 170" role="img" aria-label="עקומת ריכוז-זמן">
+        <path class="c" fill="var(--pink)" opacity=".55" d="M34,140 C44,60 58,40 72,42 C102,46 122,92 196,126 L196,140 Z"/>
+        <path class="hatch" d="M34,140 C44,60 58,40 72,42 C102,46 122,92 196,126 L196,140 Z" opacity=".5"/>
+        <path class="k" d="M34,18 L34,140 L204,140 M30,24 L34,18 L38,24 M198,136 L204,140 L198,144"/>
+        <path class="k" style="stroke:var(--pink-d)" stroke-width="3" d="M34,140 C44,60 58,40 72,42 C102,46 122,92 196,126"/>
+        <path class="k dash" d="M34,42 L72,42 M72,42 L72,140"/>
+        <path class="k dash" d="M34,91 L112,91 M112,91 L112,140"/>
+        <path class="k thin" d="M74,152 L110,152 M74,148 L74,156 M110,148 L110,156"/>
+        <text class="lbl en" x="18" y="45">Cmax</text>
+        <text class="lbl en" x="18" y="94">½</text>
+        <text class="lbl en" x="92" y="166">t½</text>
+        <text class="lbl" x="200" y="158">זמן</text>
+        <text class="lbl" x="34" y="10">ריכוז בפלזמה</text>
+      </svg>
+      <figcaption>עקומת ריכוז–זמן</figcaption>
+    </figure>
+
+    <!-- 7. Enzyme-substrate -->
+    <figure>
+      <svg viewBox="0 0 220 170" role="img" aria-label="אנזים וסובסטרט">
+        <path class="c" fill="var(--lav)" d="M70,45 C35,45 22,80 28,105 C34,130 62,140 88,132 C100,128 104,122 104,118 L78,95 L104,72 C104,62 92,45 70,45Z"/>
+        <path class="hatch" d="M30,110 C36,130 62,140 88,132 C96,129 100,126 102,122 C80,128 50,126 30,110Z"/>
+        <path class="k" d="M70,45 C35,45 22,80 28,105 C34,130 62,140 88,132 C100,128 104,122 104,118 L78,95 L104,72 C104,62 92,45 70,45Z"/>
+        <path class="c" fill="var(--yellow)" d="M150,74 L127,95 L150,116 C160,108 162,82 150,74Z"/>
+        <path class="k" d="M150,74 L127,95 L150,116 C160,108 162,82 150,74Z"/>
+        <path class="k thin" d="M168,82 L184,78 M170,95 L190,95 M168,108 L184,112"/>
+        <path class="k thin" d="M118,112 Q112,125 100,128" style="stroke:var(--ink-soft)"/>
+        <text class="lbl" x="58" y="158">אנזים</text>
+        <text class="lbl" x="150" y="138">סובסטרט</text>
+        <text class="lbl" x="118" y="58">אתר פעיל</text>
+        <path class="k thin" d="M112,62 L92,84"/>
+      </svg>
+      <figcaption>אנזים–סובסטרט</figcaption>
+    </figure>
+
+    <!-- 8. Bacterium -->
+    <figure>
+      <svg viewBox="0 0 220 170" role="img" aria-label="חיידק">
+        <g transform="translate(100 85) rotate(-15)">
+          <path class="k" style="stroke:var(--ink-soft)" d="M58,0 q10,-10 20,0 t20,0 t20,0 M54,8 q10,10 18,4 t18,8 t16,2"/>
+          <path class="k thin" d="M-40,-30 L-44,-38 M-15,-32 L-15,-41 M15,-32 L17,-41 M-40,30 L-44,38 M0,32 L0,41 M30,30 L33,38"/>
+          <rect class="c" x="-62" y="-32" width="124" height="64" rx="32" fill="var(--green)"/>
+          <path class="hatch" d="M-50,18 Q0,34 50,18 L50,22 Q30,32 0,32 Q-30,32 -50,22Z"/>
+          <rect class="k" x="-62" y="-32" width="124" height="64" rx="32"/>
+          <rect class="k thin" x="-55" y="-25" width="110" height="50" rx="25"/>
+          <path class="chr" stroke="var(--pink-d)" stroke-width="2.4" d="M-30,-4 q6,-10 12,0 t12,0 t12,0 t12,4 q-6,10 -14,2"/>
+          <g fill="var(--ink)" opacity=".55"><circle cx="-38" cy="10" r="1.8"/><circle cx="30" cy="-12" r="1.8"/><circle cx="20" cy="12" r="1.8"/><circle cx="-20" cy="-14" r="1.8"/></g>
+        </g>
+        <text class="lbl" x="52" y="160">שוטון</text>
+        <path class="k thin" d="M60,150 L172,118" style="opacity:0"/>
+      </svg>
+      <figcaption>חיידק</figcaption>
+    </figure>
+
+    <!-- 9. Receptor-ligand -->
+    <figure>
+      <svg viewBox="0 0 220 170" role="img" aria-label="קולטן וליגנד">
+        <g id="membrane"></g>
+        <path class="c" fill="var(--blue)" d="M96,150 L96,82 Q96,74 88,72 L82,58 Q80,52 86,52 L96,56 Q110,62 124,56 L134,52 Q140,52 138,58 L132,72 Q124,74 124,82 L124,150 Z"/>
+        <path class="hatch" d="M114,150 L114,84 Q114,76 120,74 L124,82 L124,150Z"/>
+        <path class="k" d="M96,150 L96,82 Q96,74 88,72 L82,58 Q80,52 86,52 L96,56 Q110,62 124,56 L134,52 Q140,52 138,58 L132,72 Q124,74 124,82 L124,150"/>
+        <circle class="c" cx="110" cy="26" r="11" fill="var(--pink)"/>
+        <circle class="k" cx="110" cy="26" r="11"/>
+        <path class="k thin" d="M110,40 L110,48 M106,44 L110,48 L114,44"/>
+        <text class="lbl" x="158" y="30">ליגנד</text>
+        <path class="k thin" d="M148,27 L124,26"/>
+        <text class="lbl" x="178" y="74">קולטן</text>
+        <path class="k thin" d="M164,72 L136,66"/>
+        <text class="lbl" x="34" y="94">קרום</text>
+      </svg>
+      <figcaption>קולטן וליגנד</figcaption>
+    </figure>
+
+  </div>
+</div>
+
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+
+  // DNA helix: rungs coloured by base pair, two strands drawn over them
+  (function () {
+    const svg = document.getElementById("dna");
+    const cy = 85, amp = 38, k = (2 * Math.PI) / 120, x0 = 14, x1 = 206;
+    const pairs = [["var(--pink)", "var(--green)"], ["var(--yellow)", "var(--lav)"], ["var(--green)", "var(--pink)"], ["var(--lav)", "var(--yellow)"]];
+    let i = 0;
+    for (let x = x0 + 6; x < x1; x += 11, i++) {
+      const y1 = cy + amp * Math.sin(k * (x - x0)), y2 = cy - amp * Math.sin(k * (x - x0));
+      if (Math.abs(y1 - y2) < 8) continue;
+      const ym = (y1 + y2) / 2, [a, b] = pairs[i % 4];
+      el("line", { x1: x, y1, x2: x, y2: ym, stroke: a, "stroke-width": 6, class: "chr", "stroke-linecap": "butt" }, svg);
+      el("line", { x1: x, y1: ym, x2: x, y2, stroke: b, "stroke-width": 6, class: "chr", "stroke-linecap": "butt" }, svg);
+      el("line", { x1: x, y1, x2: x, y2, class: "k thin", opacity: .55 }, svg);
+    }
+    const strand = (sign) => {
+      let d = "";
+      for (let x = x0; x <= x1; x += 3) d += (d ? " L" : "M") + x + "," + (cy + sign * amp * Math.sin(k * (x - x0))).toFixed(1);
+      return d;
+    };
+    for (const [sign, col] of [[1, "var(--blue-d)"], [-1, "var(--pink-d)"]]) {
+      el("path", { d: strand(sign), class: "k", "stroke-width": 9 }, svg);
+      el("path", { d: strand(sign), class: "chr", stroke: col, "stroke-width": 6.5 }, svg);
+    }
+  })();
+
+  // membrane: phospholipid heads in two rows with tails
+  (function () {
+    const g = document.getElementById("membrane");
+    for (let x = 10; x <= 210; x += 12) {
+      if (x > 90 && x < 130) continue;
+      el("circle", { cx: x, cy: 104, r: 5, class: "c", fill: "var(--yellow)" }, g);
+      el("circle", { cx: x, cy: 104, r: 5, class: "k thin" }, g);
+      el("path", { d: `M${x - 2},109 l0,12 M${x + 2},109 l0,12 M${x - 2},139 l0,-12 M${x + 2},139 l0,-12`, class: "k thin", opacity: .6 }, g);
+      el("circle", { cx: x, cy: 144, r: 5, class: "c", fill: "var(--yellow)" }, g);
+      el("circle", { cx: x, cy: 144, r: 5, class: "k thin" }, g);
+    }
+  })();
+</script>
+</body>
+</html>

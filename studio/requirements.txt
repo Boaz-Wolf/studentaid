@@ -1,0 +1,10 @@
+# Direct dependencies, pinned to the versions the studio was tested with (Python 3.12).
+# studio/constraints.txt pins everything else they pull in (setup installs with -c constraints.txt).
+fastapi==0.165.0
+uvicorn==0.54.0
+python-multipart==0.0.34
+faster-whisper==1.2.1
+ctranslate2==4.9.0
+numpy==2.5.5
+pypdf==7.1.1
+yt-dlp==2026.10.26

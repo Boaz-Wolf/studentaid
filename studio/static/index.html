@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-skin="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>studentaid Studio</title>
+<link rel="stylesheet" href="style.css">
+<script>try { const s = { tech: "bp", code: "tm" }[localStorage.getItem("studio-style")]; if (s) document.documentElement.dataset.skin = s; } catch {}</script>
+</head>
+<body>
+<header class="top">
+  <h1>studentaid <span>Studio</span></h1>
+  <p class="tag">הקלטה + מצגת → תמליל → סיכום מעוצב</p>
+  <button class="ghost lang-btn" id="langBtn" type="button" data-noi18n aria-label="Language / שפה">EN</button>
+  <button class="ghost" id="settingsBtn" type="button">הגדרות</button>
+</header>
+
+<main>
+  <section class="card upload">
+    <h2>הרצאה חדשה</h2>
+    <form id="form">
+      <div class="row">
+        <label>קורס
+          <input name="course" list="courses" required placeholder="למשל: ביורוקחות" autocomplete="off">
+          <datalist id="courses"></datalist>
+        </label>
+        <label>שם ההרצאה
+          <input name="name" required placeholder="למשל: שיעור 5" autocomplete="off">
+        </label>
+      </div>
+      <div class="row">
+        <div class="src">
+          <div class="seg" role="radiogroup" aria-label="מקור ההקלטה">
+            <label><input type="radio" name="src" value="file" checked><span>קובץ</span></label>
+            <label><input type="radio" name="src" value="url"><span>קישור לדף הסרטון</span></label>
+          </div>
+          <label class="drop" id="recDrop">
+            <span class="lbl">הקלטה <b>*</b></span>
+            <span class="hint" data-empty="גרור לכאן או לחץ לבחירה (mp4, m4a, mp3…)"></span>
+            <input type="file" name="recording" required accept="video/*,audio/*,.mkv,.ogg,.opus">
+          </label>
+          <label class="urlbox" id="urlBox" hidden>
+            <span class="lbl">קישור <b>*</b></span>
+            <input type="url" name="url" dir="ltr" placeholder="https://panopto… / zoom… / youtube…">
+            <span class="hint">האודיו יורד אוטומטית. בדפים שדורשים התחברות משתמשים בעוגיות של הדפדפן (בהגדרות).</span>
+          </label>
+        </div>
+        <label class="drop" id="slidesDrop">
+          <span class="lbl">מצגת <i>(לא חובה; אפשר לבחור כמה קבצים, הם יאוחדו לפי הסדר)</i></span>
+          <span class="hint" data-empty="PDF של המצגת. המונחים והנוסחאות יילקחו ממנה"></span>
+          <input type="file" name="slides" accept="application/pdf,.pdf" multiple>
+        </label>
+      </div>
+      <fieldset class="styles" id="styles">
+        <legend>בחר סגנון</legend>
+        <label class="st-nb"><input type="radio" name="style" value="notebook" checked>
+          <div class="prev prev-nb" aria-hidden="true"><span class="t">קינטיקה</span>
+            <span class="ln" style="top:42px;width:96px"></span><span class="ln" style="top:54px;width:74px"></span>
+            <span class="ln" style="top:66px;width:88px"></span><span class="ln" style="top:78px;width:60px"></span>
+            <span class="blob"></span><span class="blob2"></span></div>
+          <span class="sn">מילולי</span><span class="sd">מסביר כמו חבר טוב לפני מבחן</span>
+          <span class="traits"><span>סבלני</span><span>צבעוני</span><span>אוהב דוגמאות</span></span></label>
+        <label class="st-bp"><input type="radio" name="style" value="tech">
+          <div class="prev prev-bp" aria-hidden="true"><span class="t">קינטיקה</span><span class="fx" data-noi18n>μ = μmax·S/(Ks+S)</span>
+            <span class="ln" style="top:44px;width:60px"></span><span class="ln" style="top:56px;width:46px"></span>
+            <svg viewBox="0 0 120 66"><path d="M6 4 V60 H116" fill="none" stroke="#eaf3ff" stroke-width="1.2"/>
+              <path d="M6 60 C14 30 30 16 60 12 S100 9 114 8" fill="none" stroke="#7cc4ff" stroke-width="2"/>
+              <path d="M6 8 H116" stroke="#a9c6e8" stroke-width=".8" stroke-dasharray="3 3"/></svg></div>
+          <span class="sn">טכני</span><span class="sd">חושב בשרטוטים ובנוסחאות</span>
+          <span class="traits"><span>מדויק</span><span>גרף לכל דבר</span><span>תכל׳ס</span></span></label>
+        <label class="st-tm"><input type="radio" name="style" value="code">
+          <div class="prev prev-tm" aria-hidden="true" data-noi18n><span><b>›</b> <u>monod.md</u></span><span><b>Ks</b> = 0.2 g/L</span>
+            <span><b>μmax</b> = 0.8 1/h</span><span>μ = <b>μmax</b>·S / (<b>Ks</b>+S)</span><span><b>#</b> exam: low Ks → sharp stop</span></div>
+          <span class="sn">קידוד</span><span class="sd">חי במצב לילה ומדבר בקוד</span>
+          <span class="traits"><span>מונו</span><span>כהה</span><span>קיצורי דרך</span></span></label>
+        <p class="hint">הסגנון חל על הסיכום, על התוצרים הנוספים ועל הסטודיו עצמו. נוסחאות נכתבות ב-LaTeX בכל הסגנונות.</p>
+      </fieldset>
+      <fieldset class="outs">
+        <legend>מה להכין?</legend>
+        <label><input type="checkbox" checked disabled><span><b>סיכום</b> השקפים עם מה שנאמר</span></label>
+        <label><input type="checkbox" name="outputs" value="glossary"><span><b>מילון מושגים</b> כל המונחים במקום אחד (PDF)</span></label>
+        <label><input type="checkbox" name="outputs" value="quiz"><span><b>מבחן אינטראקטיבי</b> 10 שאלות עם משוב</span></label>
+        <label><input type="checkbox" name="outputs" value="flashcards"><span><b>כרטיסיות</b> חזרה מהירה</span></label>
+        <p class="hint">התוצרים הנוספים נבנים מהסיכום המוכן, בקריאה קצרה לכל אחד.</p>
+        <div class="out-lang">
+          <span>שפת התוצרים</span>
+          <div class="seg" role="radiogroup" aria-label="שפת התוצרים">
+            <label><input type="radio" name="out_lang" value="auto" checked><span>כמו ההרצאה</span></label>
+            <label><input type="radio" name="out_lang" value="he"><span>עברית</span></label>
+            <label><input type="radio" name="out_lang" value="en"><span>English</span></label>
+          </div>
+        </div>
+      </fieldset>
+      <div class="notes">
+        <label for="notes">הערות לכתיבה <i>(לא חובה; מה להדגיש בסיכום)</i></label>
+        <textarea id="notes" name="notes" rows="2" maxlength="500" placeholder="למשל: להתמקד בחישובים, המבחן פתוח"></textarea>
+        <div class="sugg" role="group" aria-label="הצעות">
+          <button type="button" class="chip" data-note="דגשים למבחן">+ דגשים למבחן</button>
+          <button type="button" class="chip" data-note="יותר דוגמאות">+ יותר דוגמאות</button>
+          <button type="button" class="chip" data-note="קצר וממוקד">+ קצר וממוקד</button>
+          <button type="button" class="chip" data-note="מונחים באנגלית">+ מונחים באנגלית</button>
+        </div>
+      </div>
+      <fieldset class="engine">
+        <legend>איפה לתמלל?</legend>
+        <label><input type="radio" name="engine" value="local" checked>
+          <span><b>במחשב</b> אוטומטי לגמרי. בערך שליש מאורך ההקלטה, והמחשב עמוס בזמן הזה.</span></label>
+        <label><input type="radio" name="engine" value="colab">
+          <span><b>ב-Colab (GPU חינמי)</b> כ-2 דקות להרצאה. צריך לפתוח מחברת, לבחור GPU וללחוץ הרצה.</span></label>
+      </fieldset>
+      <p id="modelNote" class="msg model-note" hidden></p>
+      <div class="actions">
+        <button type="submit" id="submit">העלה והתחל</button>
+        <progress id="upProg" max="100" value="0" hidden></progress>
+        <span id="upMsg" class="msg"></span>
+      </div>
+    </form>
+  </section>
+
+  <section class="card colab" id="colabBox" hidden>
+    <h2>Colab ממתין לך</h2>
+    <details class="setup" id="colabSetup">
+      <summary id="colabSetupTitle">המחברת לא נפתחת (Not Found)? העלה אותה פעם אחת מכאן</summary>
+      <ol>
+        <li><a class="btn-link" href="/colab/studio_worker.ipynb" download>הורד את המחברת</a> (<code>studio_worker.ipynb</code>).</li>
+        <li>פתח את <a href="https://colab.research.google.com" target="_blank" rel="noopener">colab.research.google.com</a>, היכנס עם חשבון Google, ואז File → <b>Upload notebook</b> ובחר את הקובץ. המחברת נשמרת ב-Drive שלך, בתיקייה <i>Colab Notebooks</i>.</li>
+        <li>העתק את כתובת המחברת משורת הכתובת (<code dir="ltr">colab.research.google.com/drive/…</code>), והדבק אותה ב<b>הגדרות</b> כאן, בשדה "קישור למחברת Colab". מעכשיו הקישור למטה יפתח אותה ישירות.</li>
+      </ol>
+    </details>
+    <p class="each">בכל פעם:</p>
+    <ol>
+      <li><a id="colabLink" target="_blank" rel="noopener">פתח את המחברת ב-Colab</a>.</li>
+      <li>Runtime → Change runtime type → <b>T4 GPU</b> → <b>Save</b>, ואז <b>Connect</b>.</li>
+      <li>העתק את קוד הצימוד והדבק אותו בשדה <code>PAIRING_CODE</code> במחברת.</li>
+      <li>Runtime → <b>Run all</b>. המחברת תמשוך את ההקלטות מכאן ותחזיר תמלילים.</li>
+    </ol>
+    <div class="pair">
+      <code id="pairCode">מכין מנהרה…</code>
+      <button type="button" id="copyBtn" disabled>העתק קוד</button>
+      <button type="button" class="ghost" id="tunnelRestart">מנהרה חדשה</button>
+    </div>
+    <p class="msg err" id="colabErr"></p>
+  </section>
+
+  <section>
+    <h2 class="list-h">ההרצאות שלי</h2>
+    <div id="list"><p class="empty">עדיין אין הרצאות. העלה הקלטה למעלה.</p></div>
+  </section>
+</main>
+
+<dialog id="settings">
+  <form method="dialog" id="settingsForm">
+    <h2>הגדרות</h2>
+    <label>תיקיית התוצרים
+      <input name="results_dir" dir="ltr">
+    </label>
+    <label>מודל לסיכום
+      <select name="model">
+        <option value="sonnet">Sonnet (מומלץ)</option>
+        <option value="haiku">Haiku (זול, איכות נמוכה יותר)</option>
+        <option value="opus">Opus (הכי טוב, צריכה גבוהה)</option>
+      </select>
+    </label>
+    <label>זמן מקסימלי לסיכום (דקות)
+      <input name="summary_timeout_min" type="number" min="5" max="120">
+    </label>
+    <label>קישור למחברת Colab (מההתקנה החד-פעמית)
+      <input name="colab_notebook_url" dir="ltr" placeholder="https://colab.research.google.com/drive/…">
+    </label>
+    <label>התחברות לדפי הקלטות (עוגיות מהדפדפן)
+      <select name="cookies_browser">
+        <option value="studio">Chrome של הסטודיו (מומלץ)</option>
+        <option value="chrome">Chrome</option>
+        <option value="safari">Safari</option>
+        <option value="firefox">Firefox</option>
+        <option value="edge">Edge</option>
+        <option value="none">בלי (רק דפים ציבוריים)</option>
+      </select>
+    </label>
+    <button type="button" class="ghost" id="chromeLoginBtn">התחבר לאתר ההקלטות (פעם אחת)</button>
+    <label class="check"><input type="checkbox" name="delete_original">
+      למחוק את הווידאו המקורי אחרי התמלול (נשמר אודיו דחוס)</label>
+    <div class="actions">
+      <button value="save">שמור</button>
+      <button value="cancel" class="ghost" formnovalidate>ביטול</button>
+      <button type="button" class="ghost" id="quitBtn" style="margin-inline-start:auto">כבה את הסטודיו</button>
+    </div>
+  </form>
+</dialog>
+
+<template id="cardT">
+  <article class="job">
+    <div class="job-h">
+      <div>
+        <span class="course"></span>
+        <h3></h3>
+      </div>
+      <span class="badge"></span>
+    </div>
+    <p class="notes-line" hidden></p>
+    <ol class="steps">
+      <li data-s="prep">הורדה והכנה</li><li data-s="tr">תמלול</li><li data-s="sum">סיכום</li><li data-s="done">מוכן</li>
+    </ol>
+    <div class="bar"><span></span></div>
+    <p class="detail"></p>
+    <pre class="error" hidden></pre>
+    <p class="report" hidden></p>
+    <div class="job-a"></div>
+  </article>
+</template>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
