@@ -16,7 +16,7 @@ DEFAULTS = {
     "cookies_browser": "studio",
     # Colab worker notebook. The GitHub link works for a public repo; for a private repo put a
     # copy of colab/studio_worker.ipynb in your Drive and paste its colab.research.google.com/drive/<id> link here.
-    "colab_notebook_url": "https://colab.research.google.com/github/boazwolf13-glitch/studentaid/blob/main/colab/studio_worker.ipynb",
+    "colab_notebook_url": "https://colab.research.google.com/github/Boaz-Wolf/studentaid/blob/main/colab/studio_worker.ipynb",
 }
 _lock = threading.Lock()
 
