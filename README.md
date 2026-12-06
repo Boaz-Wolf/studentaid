@@ -19,7 +19,7 @@ All files stay on your computer, in `~/studentaid-studio/<course>/<lecture>/`.
 
 **Easiest: let Claude do it.** Open Claude Code (or the Claude desktop app's Code tab) and paste:
 
-> Install studentaid Studio on this computer from https://github.com/boazwolf13-glitch/studentaid and follow its INSTALL.md. Tell me what is already installed and what is missing, and ask me before installing anything.
+> Install studentaid Studio on this computer from https://github.com/Boaz-Wolf/studentaid and follow its INSTALL.md. Tell me what is already installed and what is missing, and ask me before installing anything.
 
 Claude checks your computer, lists what is missing, asks you once, installs it and runs the setup, and puts a **"studentaid Studio" icon on your Desktop**. The only thing left for you is signing in to Claude Code (and approving Windows permission prompts, if any appear).
 
@@ -31,7 +31,7 @@ Claude checks your computer, lists what is missing, asks you once, installs it a
 - For Colab transcription: `cloudflared`
 
 ```bash
-git clone https://github.com/boazwolf13-glitch/studentaid.git && cd studentaid
+git clone https://github.com/Boaz-Wolf/studentaid.git && cd studentaid
 studio/setup.sh                                              # macOS
 powershell -ExecutionPolicy Bypass -File studio\setup.ps1     # Windows
 ```
@@ -89,3 +89,7 @@ The studio is built on these scripts, and each one also works on its own:
 | `scripts/render_pdf.py` | Renders summary HTML to PDF |
 
 See `CLAUDE.md` for decisions and known issues.
+
+## License
+
+[MIT](LICENSE)
